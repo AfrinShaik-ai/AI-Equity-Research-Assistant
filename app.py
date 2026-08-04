@@ -20,6 +20,7 @@ from langchain_groq import ChatGroq
 
 
 load_dotenv()
+INDEX_PATH = "faiss_index"
 
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
@@ -56,7 +57,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📈 AI Equity Research Assistant")
+st.title("AI Equity Research Assistant")
 
 st.markdown(
     """
@@ -109,7 +110,7 @@ with st.sidebar:
 )
 
     process = st.button(
-        "🚀 Process Documents",
+        "Process Documents",
         use_container_width=True
     )
 
@@ -117,7 +118,7 @@ with st.sidebar:
 # QUESTION
 # ==========================================================
 
-st.subheader("💬 Ask Questions")
+st.subheader("Ask Questions")
 
 question = st.text_input(
     "Ask anything about the uploaded reports..."
@@ -200,11 +201,11 @@ def split_text(text):
 
 def load_vector_store():
 
-    if os.path.exists("faiss_index"):
+    if os.path.exists(INDEX_PATH):
 
         return FAISS.load_local(
 
-            "faiss_index",
+            INDEX_PATH,
 
             embeddings,
 
@@ -343,7 +344,7 @@ Context:
 
 if process:
 
-    with st.spinner("📄 Processing Documents..."):
+    with st.spinner("Processing Documents..."):
 
         all_text = ""
 
@@ -391,9 +392,9 @@ if process:
 
             )
 
-            vector_store.save_local("faiss_index")
+            vector_store.save_local(INDEX_PATH)
 
-        st.success("✅ Vector Database Created Successfully!")
+        st.success("Vector Database Created Successfully!")
 
         # ------------------ PREVIEW ------------------
 
@@ -473,13 +474,13 @@ Question:
 
 
     st.subheader(
-        "📈 " + analysis_type
+        analysis_type
     )
 
     st.write(response.content)
 
 
-    with st.expander("📄 Retrieved Sources"):
+    with st.expander("Retrieved Sources"):
 
         for i, doc in enumerate(docs):
 
